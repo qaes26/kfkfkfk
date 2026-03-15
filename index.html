@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى رندا 💖</title>
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خطوط عربية جميلة من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+        }
+        .title-font {
+            font-family: 'Aref Ruqaa', serif;
+        }
+        
+        /* تأثير الزجاج (Glassmorphism) للبطاقة */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* حركة القلوب المتطايرة */
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 75, 114, 0.6);
+            user-select: none;
+            animation: float-up 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* حركة النبض للقلب الرئيسي */
+        .pulse-heart {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative p-4">
+
+    <!-- حاوية القلوب المتطايرة -->
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+    <!-- البطاقة الرئيسية -->
+    <div class="glass-card z-10 max-w-lg w-full rounded-3xl p-8 md:p-12 text-center transform transition-all duration-500 hover:scale-105">
+        
+        <!-- عنوان الغزل -->
+        <h1 class="title-font text-5xl md:text-6xl text-rose-600 font-bold mb-6 drop-shadow-sm">
+            رندا.. <span class="pulse-heart text-red-500">❤️</span>
+        </h1>
+        
+        <!-- نص الغزل -->
+        <p class="text-xl md:text-2xl text-gray-800 leading-relaxed mb-8 font-semibold">
+            يا أجمل صدفة نورت دنيتي،<br>
+            ضحكتك بتسوى الكون وما فيه،<br>
+            وعيونك حكاية ثانية ما بتنوصف! ✨
+        </p>
+
+        <!-- الجملة المطلوبة (جكارة) -->
+        <div class="bg-gradient-to-r from-rose-500 to-pink-500 rounded-2xl p-4 shadow-lg transform -rotate-2 hover:rotate-1 transition-transform duration-300 inline-block mb-10">
+            <p class="text-white text-xl md:text-2xl font-bold">
+                وجكارة بالمضغوطين 😎
+                <br>
+                <span class="text-base text-pink-100 bg-black/20 px-3 py-1 rounded-full mt-2 inline-block">(سدين) 😜</span>
+            </p>
+        </div>
+
+        <!-- التوقيع والإعداد -->
+        <div class="mt-4 pt-6 border-t border-rose-200/50">
+            <p class="text-sm md:text-base text-gray-600 font-bold tracking-wider">
+                من إعداد: <span class="text-rose-600">قيس جازي</span>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // سكربت لتوليد القلوب المتطايرة في الخلفية
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartsCount = 25; // عدد القلوب
+            const symbols = ['❤️', '💖', '💕', '✨'];
+
+            for (let i = 0; i < heartsCount; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // تحديد مكان ووقت عشوائي لكل قلب
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // تشغيل دالة توليد القلوب عند تحميل الصفحة
+        window.onload = createHearts;
+    </script>
+</body>
+</html>
+
